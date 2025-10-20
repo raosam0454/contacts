@@ -1,0 +1,39 @@
+<header class="bar">
+  <h1>Search</h1>
+  <input
+    placeholder="Search name, email, company, city…"
+    [ngModel]="q()"
+    (ngModelChange)="q.set($event)"
+  />
+</header>
+
+<section *ngIf="loading()" class="center">Loading…</section>
+<section *ngIf="error()" class="center error">{{ error() }}</section>
+
+<section class="grid" *ngIf="!loading() && !error()">
+  <article class="card" *ngFor="let c of filtered()" (click)="open(c)">
+    <div class="avatar">{{ c.name[0] }}</div>
+    <div class="info">
+      <h3>{{ c.name }}</h3>
+      <p>{{ c.email }}</p>
+      <p class="muted">{{ c.company.name }} · {{ c.address.city }}</p>
+    </div>
+  </article>
+</section>
+
+<div class="drawer" *ngIf="selected() as s" (click)="close()">
+  <div class="sheet" (click)="$event.stopPropagation()">
+    <button class="close" (click)="close()">×</button>
+    <h2>{{ s.name }}</h2>
+    <ul>
+      <li><strong>Username:</strong> {{ s.username }}</li>
+      <li><strong>Email:</strong> {{ s.email }}</li>
+      <li><strong>Phone:</strong> {{ s.phone }}</li>
+      <li><strong>Website:</strong> {{ s.website }}</li>
+      <li><strong>Company:</strong> {{ s.company.name }}</li>
+      <li><strong>Address:</strong> {{ s.address.street }}, {{ s.address.suite }}, {{ s.address.city }} {{ s.address.zipcode }}</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="footer">Data: jsonplaceholder.typicode.com/users</footer>
